@@ -1,3 +1,4 @@
+![Game](game.png)
 # Tic Tac Toe - لاعب ضد الكمبيوتر (Python + Tkinter + OOP)
 
 ## التشغيل
