@@ -1,4 +1,4 @@
-"""game.py - العضو 2: منطق إدارة اللعبة (الأدوار، الفوز، التعادل، إعادة التشغيل)."""
+# Omar Ilhosaini 7
 from dataclasses import dataclass
 from typing import Optional, Tuple
 
@@ -6,7 +6,7 @@ from board import Board
 
 
 class InvalidMoveError(ValueError):
-    """بتتعمل لما تحصل حركة غلط (خانة مشغولة، مش دورك، اللعبة خلصت)."""
+   
 
 
 @dataclass
@@ -23,7 +23,7 @@ class MoveResult:
 
 
 class Game:
-    """بتدير جولة بين لاعب بشري وكمبيوتر. X دايماً بيبدأ."""
+    
 
     def __init__(self, human, computer):
         self.human = human
@@ -31,7 +31,7 @@ class Game:
         self.board = Board()
         self.restart()
 
-    # ---------- الحالة ----------
+   
     def restart(self):
         self.board.reset()
         self.current_symbol = "X"
@@ -47,7 +47,7 @@ class Game:
     def is_computer_turn(self):
         return not self.over and not self.current_player.is_human
 
-    # ---------- الحركات ----------
+   
     def human_move(self, position):
         if self.over:
             raise InvalidMoveError("Game is over")
@@ -62,6 +62,7 @@ class Game:
         return self._play(position)
 
     def _play(self, position):
+        #
         symbol = self.current_symbol
         if not self.board.make_move(position, symbol):
             raise InvalidMoveError(f"Invalid move: {position}")
@@ -71,21 +72,24 @@ class Game:
         return MoveResult(position, symbol, self.winner, self.winning_line, self.draw)
 
     def _check_state(self):
-        """فحص الفوز والتعادل."""
+        #if there is a similar line then there is winner and the game is over
         line = self.board.get_winning_line()
         if line:
             self.over = True
             self.winning_line = line
             self.winner = self.board.get_cell(line[0])
+        #if the board is full 
         elif self.board.is_full():
             self.over = True
             self.draw = True
 
-    # ---------- النتيجة ----------
+
     def result_for_human(self):
-        """"win" / "loss" / "draw" أو None لو اللعبة لسه شغالة."""
+        #if the game isnt done return none
         if not self.over:
             return None
+        #if draw return draw
         if self.draw:
             return "draw"
+        #return the winnener if win
         return "win" if self.winner == self.human.symbol else "loss"
